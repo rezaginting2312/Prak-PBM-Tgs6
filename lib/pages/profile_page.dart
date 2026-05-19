@@ -1,26 +1,41 @@
 import 'package:flutter/material.dart';
 
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
 
-  Widget buildInfo(
+  final Map<String, dynamic> data;
+
+  const ProfilePage({
+    super.key,
+    required this.data,
+  });
+
+  Widget info(
     IconData icon,
     String title,
-    String subtitle,
+    String value,
   ) {
+
     return Column(
       children: [
+
         ListTile(
-          leading: Icon(icon, color: Colors.teal, size: 32),
+
+          leading: Icon(
+            icon,
+            color: Colors.teal,
+          ),
+
           title: Text(title),
+
           subtitle: Text(
-            subtitle,
+            value,
+
             style: const TextStyle(
-              fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
           ),
         ),
+
         const Divider(),
       ],
     );
@@ -28,48 +43,64 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
-      backgroundColor: const Color(0xfff1edf1),
+
       appBar: AppBar(
+        title: const Text(
+          'Profil Saya',
+        ),
+
         backgroundColor: Colors.teal,
-        title: const Text("Profil Saya"),
       ),
+
       body: Column(
         children: [
+
           Container(
+
             width: double.infinity,
+
             padding: const EdgeInsets.all(24),
+
             decoration: const BoxDecoration(
               color: Colors.teal,
+
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(40),
                 bottomRight: Radius.circular(40),
               ),
             ),
-            child: const Column(
+
+            child: Column(
               children: [
-                CircleAvatar(
-                radius: 55,
-                backgroundImage: AssetImage('assets/foto.jpg'),
+
+                const CircleAvatar(
+                  radius: 50,
+
+                  child: Icon(
+                    Icons.person,
+                    size: 60,
+                  ),
                 ),
-                SizedBox(height: 16),
+
+                const SizedBox(height: 12),
 
                 Text(
-                  "Reza Brema Ginting",
-                  style: TextStyle(
+                  data['nama'],
+
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
 
-                SizedBox(height: 8),
-
                 Text(
-                  "Mahasiswa",
-                  style: TextStyle(
+                  data['pendidikan'],
+
+                  style: const TextStyle(
                     color: Colors.white70,
-                    fontSize: 18,
                   ),
                 ),
               ],
@@ -79,54 +110,51 @@ class ProfilePage extends StatelessWidget {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.all(16),
+
               child: Card(
-                elevation: 5,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
                 child: ListView(
-                  padding: const EdgeInsets.all(12),
                   children: [
-                    buildInfo(
+
+                    info(
                       Icons.calendar_month,
-                      "Tempat/Tgl Lahir",
-                      "Medan, 23 Desember 2004",
+                      'Tempat/Tgl Lahir',
+                      data['ttl'],
                     ),
 
-                    buildInfo(
+                    info(
                       Icons.male,
-                      "Jenis Kelamin",
-                      "Laki-laki",
+                      'Jenis Kelamin',
+                      data['gender'],
                     ),
 
-                    buildInfo(
+                    info(
                       Icons.home,
-                      "Alamat",
-                      "Bekasi, Jawa Barat",
+                      'Alamat',
+                      data['alamat'],
                     ),
 
-                    buildInfo(
+                    info(
                       Icons.favorite,
-                      "Agama",
-                      "Kristen",
+                      'Agama',
+                      data['agama'],
                     ),
 
-                    buildInfo(
+                    info(
                       Icons.phone,
-                      "No. HP/WA",
-                      "082287832789",
+                      'No HP',
+                      data['hp'],
                     ),
 
-                    buildInfo(
+                    info(
                       Icons.email,
-                      "Email",
-                      "gintingreza557@gmail.com",
+                      'Email',
+                      data['email'],
                     ),
                   ],
                 ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

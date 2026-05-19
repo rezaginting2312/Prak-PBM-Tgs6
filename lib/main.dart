@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'input_page.dart';
+import 'pages/home_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,11 +12,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Profil Mahasiswa',
+      title: 'CRUD Mahasiswa',
       theme: ThemeData(
         primarySwatch: Colors.teal,
       ),
-      home: const InputPage(),
+      home: const HomePage(),
     );
   }
 }
