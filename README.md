@@ -39,8 +39,3 @@ Reza Brema Ginting 4523210092
 <img width="1200" height="1600" alt="WhatsApp Image 2026-05-20 at 00 13 42" src="https://github.com/user-attachments/assets/d0ea96bc-03ec-468b-892b-c9a7dbc0689e" />
 
 
-## Cara Menjalankan
-
-```bash
-flutter pub get
-flutter run
